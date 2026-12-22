@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корзина — учебное оформление заказа | ХоббиБокс</title>
+<meta name="description" content="Корзина интернет-магазина «ХоббиБокс»: проверьте состав заказа, выберите количество и способ получения — самовывоз на Невском проспекте, курьер или ПВЗ в Санкт-Петербурге.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎲</text></svg>">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="topbar"><div class="container">Санкт-Петербург · доставка по всей России · +7 (812) 000-00-00</div></div>
+
+<header class="header">
+  <div class="container header-main">
+    <a class="logo" href="../index.html"><span class="dice">🎲</span><span class="b1">Хобби</span><span class="b2">Бокс</span></a>
+    <form class="search" data-base="../" role="search">
+      <input type="search" placeholder="Поиск среди 3 500 товаров: например, «Каркассон»" aria-label="Поиск по каталогу">
+    </form>
+    <div class="header-actions">
+      <a href="#" id="loginLink">Войти</a>
+      <a href="../catalog/">Каталог</a>
+      <a class="cart-link" href="../cart/">Корзина 🛒 <span class="count empty" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="../index.html">Главная</a>
+    <a href="../catalog/">Настольные игры</a>
+    <a href="../catalog/?cat=Семейные">Семейные</a>
+    <a href="../catalog/?cat=Стратегии">Стратегии</a>
+    <a href="../catalog/?cat=Вечеринки">Вечеринки</a>
+    <a href="../catalog/?cat=Детские">Детские</a>
+    <a href="../catalog/?cat=Аксессуары">Аксессуары</a>
+    <a href="../delivery/">Доставка и оплата</a>
+    <a href="../contacts/">Контакты</a>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="crumbs"><a href="../index.html">Главная</a><span class="sep">/</span>Корзина</div>
+
+  <!-- Пустая корзина -->
+  <div class="empty-box" id="emptyCart" style="margin:12px 0 48px">
+    <p style="font-size:18px;font-weight:700;margin-bottom:6px">Корзина пока пуста</p>
+    <p>Выберите игру в каталоге — она появится здесь.</p>
+    <p style="margin-top:16px"><a class="btn btn-orange" href="../catalog/">Перейти в каталог</a></p>
+  </div>
+
+  <!-- Корзина с товарами -->
+  <div id="cartBlock" hidden>
+    <h1 style="font-size:28px;margin:8px 0 18px">Корзина</h1>
+    <div class="cart-layout">
+      <div class="cart-items" id="cartItems"></div>
+
+      <aside class="summary">
+        <h3>Оформление заказа</h3>
+        <div class="line"><span>Товаров:</span><span id="sumCount">0</span></div>
+        <div class="line"><span>Стоимость товаров:</span><span id="sumGoods"></span></div>
+        <div class="line"><span>Доставка:</span><span id="sumDelivery">самовывоз — бесплатно</span></div>
+        <div class="line bonus-hint"><span>Бонусами вернётся (до 10 %):</span><span id="sumBonus"></span></div>
+        <div class="line total"><span>Итого:</span><span id="sumTotal"></span></div>
+
+        <div class="order-form">
+          <label for="fName">Имя</label>
+          <input type="text" id="fName" placeholder="Иван">
+          <label for="fPhone">Телефон</label>
+          <input type="tel" id="fPhone" placeholder="+7 (___) ___-__-__">
+          <div class="err" id="formErr">Укажите имя и телефон</div>
+          <label for="fDelivery">Способ получения</label>
+          <select id="fDelivery">
+            <option value="pickup">Самовывоз — Невский пр., 1, бесплатно</option>
+            <option value="courier">Курьер по СПб — 390 ₽ (бесплатно от 3 000 ₽)</option>
+            <option value="pvz">ПВЗ / почта по России — 1–3 дня</option>
+          </select>
+        </div>
+
+        <button class="btn btn-orange" id="confirmOrder">Подтвердить заказ</button>
+        <div class="note">Учебный заказ: оплата и доставка не выполняются, подтверждение завершает учебный сценарий.</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Успешное оформление -->
+  <div class="success-box" id="successBlock" hidden>
+    <div class="big">✅</div>
+    <h2>Заказ оформлен!</h2>
+    <p>Номер заказа: <span class="num" id="orderNum"></span></p>
+    <p id="orderDetails" style="margin-top:8px"></p>
+    <p style="margin-top:8px;font-size:13.5px;color:#98A1B3">Учебное оформление: это прототип, реальная оплата не производилась.</p>
+    <p style="margin-top:20px">
+      <a class="btn btn-orange" href="../catalog/">Вернуться в каталог</a>
+      <a class="btn btn-ghost" style="margin-left:8px" href="https://vk.ru/club243887868" target="_blank" rel="noopener">Написать в ВКонтакте</a>
+    </p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div>© 2026 «ХоббиБокс» — интернет-магазин настольных игр и товаров для хобби</div>
+  <div>СПб, Невский пр., 1 · info@hobbybox.example · Пн–Вс 10:00–21:00</div>
+  <div><a href="https://vk.ru/club243887868" target="_blank" rel="noopener">Сообщество ВКонтакте</a></div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ХоббиБокс — купить настольные игры в СПб | Интернет-магазин настольных игр</title>
+<meta name="description" content="Интернет-магазин «ХоббиБокс»: купить настольные игры в Санкт-Петербурге. Более 3 500 товаров: стратегии, семейные и детские игры, пазлы и аксессуары. Доставка 1–3 дня, бонусы до 10 %, гарантия возврата 14 дней.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎲</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar"><div class="container">Санкт-Петербург · доставка по всей России · +7 (812) 000-00-00</div></div>
+
+<header class="header">
+  <div class="container header-main">
+    <a class="logo" href="index.html"><span class="dice">🎲</span><span class="b1">Хобби</span><span class="b2">Бокс</span></a>
+    <form class="search" data-base="" role="search">
+      <input type="search" placeholder="Поиск среди 3 500 товаров: например, «Каркассон»" aria-label="Поиск по каталогу">
+    </form>
+    <div class="header-actions">
+      <a href="#" id="loginLink">Войти</a>
+      <a href="catalog/">Каталог</a>
+      <a class="cart-link" href="cart/">Корзина 🛒 <span class="count empty" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="index.html" class="active">Главная</a>
+    <a href="catalog/">Настольные игры</a>
+    <a href="catalog/?cat=Семейные">Семейные</a>
+    <a href="catalog/?cat=Стратегии">Стратегии</a>
+    <a href="catalog/?cat=Вечеринки">Вечеринки</a>
+    <a href="catalog/?cat=Детские">Детские</a>
+    <a href="catalog/?cat=Аксессуары">Аксессуары</a>
+    <a href="delivery/">Доставка и оплата</a>
+    <a href="contacts/">Контакты</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <div class="hero-wrap">
+    <section class="hero">
+      <div>
+        <h1>Настольные игры для всей семьи и компании</h1>
+        <p class="hero-sub">Более 3 500 игр в наличии · бесплатная доставка от 3 000 ₽ · бонусная программа «Ход конём»</p>
+        <a class="btn btn-orange" href="catalog/">Перейти в каталог</a>
+      </div>
+      <a class="hero-hit" href="product/karkasson-bolshaya-korobka/">
+        <div class="label">🏆 Хит месяца</div>
+        <div class="title">«Каркассон. Большая коробка»</div>
+        <div class="price">7 990 ₽</div>
+      </a>
+    </section>
+  </div>
+
+  <section class="advantages">
+    <div class="adv"><div class="ico">🚚</div><h3>Быстрая доставка</h3><p>ПВЗ, курьер, самовывоз — 1–3 дня по СПб</p></div>
+    <div class="adv"><div class="ico">🎁</div><h3>Бонусы за покупки</h3><p>До 10 % возвращается баллами</p></div>
+    <div class="adv"><div class="ico">🛡️</div><h3>Гарантия возврата</h3><p>14 дней на возврат без вопросов</p></div>
+    <div class="adv"><div class="ico">🧩</div><h3>Подбор игры</h3><p>Поможем выбрать игру под компанию</p></div>
+  </section>
+
+  <h2 class="section-title">Хиты продаж</h2>
+  <section class="grid" id="hitsGrid"></section>
+
+  <h2 class="section-title">Новинки</h2>
+  <section class="grid" id="newGrid"></section>
+
+  <p class="about-text">«ХоббиБокс» — интернет-магазин настольных игр и товаров для хобби в Санкт-Петербурге.
+  У нас можно купить настольные игры для семьи и компании: стратегии, вечеринки, кооперативные и детские игры,
+  пазлы, конструкторы, товары для творчества и аксессуары. Бесплатная доставка от 3 000 ₽ по СПб, отправка по России 1–3 дня.
+  Не знаете, что выбрать, — напишите нам во ВКонтакте, поможем подобрать игру под вашу компанию.</p>
+
+</main>
+
+<footer class="footer">
+  <div>© 2026 «ХоббиБокс» — интернет-магазин настольных игр и товаров для хобби</div>
+  <div>СПб, Невский пр., 1 · info@hobbybox.example · Пн–Вс 10:00–21:00</div>
+  <div><a href="https://vk.ru/club243887868" target="_blank" rel="noopener">Сообщество ВКонтакте</a></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+HB_PRODUCTS.forEach(function (p) { p.link = "product/" + p.slug + "/"; });
+document.getElementById("hitsGrid").innerHTML = HB_PRODUCTS.filter(function (p) { return p.hit; }).map(window.HB.cardHTML).join("");
+document.getElementById("newGrid").innerHTML = HB_PRODUCTS.filter(function (p) { return p.isNew; }).map(window.HB.cardHTML).join("");
+</script>
+</body>
+</html>

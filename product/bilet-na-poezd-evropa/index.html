@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Билет на поезд. Европа — купить за 3 490 ₽ в СПб | ХоббиБокс</title>
+<meta name="description" content="«Билет на поезд. Европа» (Hobby World) — 3 490 ₽. 2–5 игроков, 8+, партия 60 минут. Купить настольные игры в СПб с доставкой 1–3 дня в интернет-магазине «ХоббиБокс».">
+<link rel="canonical" href="https://helloworld141516.github.io/hobbybox/product/bilet-na-poezd-evropa/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎲</text></svg>">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<div class="topbar"><div class="container">Санкт-Петербург · доставка по всей России · +7 (812) 000-00-00</div></div>
+
+<header class="header">
+  <div class="container header-main">
+    <a class="logo" href="../../index.html"><span class="dice">🎲</span><span class="b1">Хобби</span><span class="b2">Бокс</span></a>
+    <form class="search" data-base="../../" role="search">
+      <input type="search" placeholder="Поиск среди 3 500 товаров: например, «Каркассон»" aria-label="Поиск по каталогу">
+    </form>
+    <div class="header-actions">
+      <a href="#" id="loginLink">Войти</a>
+      <a href="../../catalog/">Каталог</a>
+      <a class="cart-link" href="../../cart/">Корзина 🛒 <span class="count empty" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="../../index.html">Главная</a>
+    <a href="../../catalog/" class="active">Настольные игры</a>
+    <a href="../../catalog/?cat=Семейные">Семейные</a>
+    <a href="../../catalog/?cat=Стратегии">Стратегии</a>
+    <a href="../../catalog/?cat=Вечеринки">Вечеринки</a>
+    <a href="../../catalog/?cat=Детские">Детские</a>
+    <a href="../../catalog/?cat=Аксессуары">Аксессуары</a>
+    <a href="../../delivery/">Доставка и оплата</a>
+    <a href="../../contacts/">Контакты</a>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="crumbs"><a href="../../index.html">Главная</a><span class="sep">/</span><a href="../../catalog/">Каталог</a><span class="sep">/</span><a id="crumbType" href="../../catalog/">Каталог</a><span class="sep">/</span><span id="crumbTitle">Товар</span></div>
+
+  <section class="product-card">
+    <div class="product-layout">
+      <div class="tile tile-lg product-tile" id="pTile">🏰</div>
+      <div class="product-info">
+        <h1 id="pTitle">Товар</h1>
+        <div class="product-sub"><span id="pPublisher"></span> · Артикул <span id="pSku"></span> · <span class="star">⭐</span> <span id="pRating"></span> (<span id="pReviews"></span> отзывов)</div>
+
+        <div class="price-line">
+          <span class="price-big" id="pPrice"></span>
+          <span class="price-old" id="pOld" hidden></span>
+          <span class="discount-chip" id="pDiscount" hidden></span>
+        </div>
+        <div class="stock-line" id="pStock"></div>
+
+        <div class="buy-row">
+          <span class="qty">
+            <button type="button" id="qtyMinus" aria-label="Уменьшить">−</button>
+            <input type="text" id="qty" value="1" inputmode="numeric" aria-label="Количество">
+            <button type="button" id="qtyPlus" aria-label="Увеличить">+</button>
+          </span>
+          <button class="btn btn-orange" id="addBtn">В корзину</button>
+          <button class="btn btn-navy" id="oneClickBtn">Купить в 1 клик</button>
+        </div>
+        <div class="oneclick-note">Учебный прототип: онлайн-оплата не подключена, заказ подтверждается в сообщении магазина.</div>
+
+        <div class="specs" id="pSpecs"></div>
+
+        <div class="pickup-note">
+          📍 Самовывоз: Санкт-Петербург, Невский пр., 1 — сегодня с 10:00 до 21:00 ·
+          🚚 Курьер по СПб — 1–3 дня, бесплатно от 3 000 ₽ · 📦 ПВЗ и почта по России
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Похожие товары</h2>
+  <section class="grid" id="relatedGrid" style="margin-bottom:48px"></section>
+</main>
+
+<footer class="footer">
+  <div>© 2026 «ХоббиБокс» — интернет-магазин настольных игр и товаров для хобби</div>
+  <div>СПб, Невский пр., 1 · info@hobbybox.example · Пн–Вс 10:00–21:00</div>
+  <div><a href="https://vk.ru/club243887868" target="_blank" rel="noopener">Сообщество ВКонтакте</a></div>
+</footer>
+
+<!-- Модальное окно «Купить в 1 клик» -->
+<div class="modal-overlay" id="oneClickModal">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="Закрыть">✕</button>
+    <h3>Купить в 1 клик</h3>
+    <p id="modalProduct">Оставьте номер телефона — администратор свяжется с вами для подтверждения.</p>
+    <input type="tel" id="oneClickPhone" placeholder="+7 (___) ___-__-__" aria-label="Телефон">
+    <div class="order-form err" id="oneClickErr" style="display:none;color:#DC2626;font-size:12.5px">Укажите номер телефона</div>
+    <button class="btn btn-orange" id="oneClickSubmit">Отправить заявку</button>
+  </div>
+</div>
+
+<script src="../../js/data.js"></script>
+<script src="../../js/app.js"></script>
+<script src="../../js/product.js"></script>
+</body>
+</html>

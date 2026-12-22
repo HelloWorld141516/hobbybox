@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://helloworld141516.github.io/hobbybox/sitemap.xml
